@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Device Classifier · Decree 4725 (INVIMA)</title>
+  <meta name="description" content="Step-by-step risk classification (Class I, IIa, IIb, III) of medical devices under Colombian Decree 4725 of 2005 (INVIMA). Shows the applied rule and a plain-language rationale." />
+  <meta property="og:title" content="Medical Device Classifier · Decree 4725 (INVIMA)" />
+  <meta property="og:description" content="Classify a medical device by risk under Colombian Decree 4725 of 2005, with the applied rule and its rationale." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://manuelmelo2001.github.io/medical-device-classifier/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c86'/%3E%3Cpath d='M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="https://manuelmelo2001.github.io/" class="brand" title="Manuel Melo">MM<span>.</span></a>
+      <span class="nav-title" data-i18n="nav.title">Medical Device Classifier</span>
+      <button class="lang-toggle" id="langToggle" aria-label="Cambiar idioma / Switch language">
+        <span data-lang="es">ES</span><span class="sep">/</span><span data-lang="en">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intro -->
+    <section id="intro" class="hero">
+      <div class="container narrow">
+        <p class="eyebrow" data-i18n="intro.eyebrow">Decree 4725 of 2005 · INVIMA · Colombia</p>
+        <h1 data-i18n="intro.title">Medical Device Classifier</h1>
+        <p class="headline" data-i18n="intro.lead">Answer a few questions about your device and get its suggested risk class (I, IIa, IIb or III), the rule that applies and a plain-language rationale.</p>
+        <ul class="intro-points">
+          <li data-i18n="intro.p1">Covers the 18 classification rules of Article 7.</li>
+          <li data-i18n="intro.p2">When several rules apply, the highest class prevails (Art. 6).</li>
+          <li data-i18n="intro.p3">Takes about 2 minutes. Nothing you enter leaves your browser.</li>
+        </ul>
+        <button class="btn btn-primary" id="startBtn" data-i18n="intro.start">Start classification</button>
+        <p class="scope-note" data-i18n="intro.scope">In vitro diagnostic reagents (IVD) are not covered: they follow Decree 3770 of 2004.</p>
+      </div>
+    </section>
+
+    <!-- Wizard -->
+    <section id="wizard" class="section" hidden>
+      <div class="container narrow">
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+        <form class="q-card" id="qCard" novalidate>
+          <p class="q-section" id="qSection"></p>
+          <h2 class="q-text" id="qText" tabindex="-1"></h2>
+          <details class="q-help" id="qHelpWrap">
+            <summary data-i18n="wizard.help">What does this mean?</summary>
+            <p id="qHelp"></p>
+          </details>
+          <fieldset class="options" id="qOptions"></fieldset>
+          <p class="q-hint" id="qHint" hidden></p>
+          <div class="q-actions">
+            <button type="button" class="btn btn-ghost" id="backBtn" data-i18n="wizard.back">← Back</button>
+            <button type="submit" class="btn btn-primary" id="nextBtn" data-i18n="wizard.next">Next →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="section" hidden>
+      <div class="container narrow">
+        <div class="result-card" id="resultCard"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="restartBtn" data-i18n="result.restart">Classify another device</button>
+          <button class="btn btn-ghost" id="editBtn" data-i18n="result.edit">← Change answers</button>
+          <button class="btn btn-ghost" id="copyBtn" data-i18n="result.copy">Copy summary</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclaimer (always visible) -->
+    <section class="disclaimer-wrap">
+      <div class="container narrow">
+        <div class="disclaimer" role="note">
+          <strong data-i18n="disclaimer.title">Guidance only.</strong>
+          <span data-i18n="disclaimer.text">The result is indicative and does not replace INVIMA's evaluation or the manufacturer's own classification justification. Always check the full text of Decree 4725 of 2005 and current regulations.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules reference -->
+    <section id="reference" class="section alt">
+      <div class="container narrow">
+        <h2 class="section-title" data-i18n="ref.title">The 18 rules at a glance</h2>
+        <p class="section-sub" data-i18n="ref.sub">Summary of Article 7 of Decree 4725 of 2005. Expand a rule to read it.</p>
+        <div id="rulesList" class="rules-list"></div>
+        <p class="source">
+          <span data-i18n="ref.source">Source:</span>
+          <a href="https://normograma.invima.gov.co/normograma/compilacion/docs/decreto_4725_2005.htm" target="_blank" rel="noopener" data-i18n="ref.sourceLink">Decree 4725 of 2005, INVIMA legal database</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span data-i18n="footer.by">Built by</span>
+      <a href="https://manuelmelo2001.github.io/">Manuel Melo</a> ·
+      <a href="https://github.com/manuelmelo2001/medical-device-classifier" data-i18n="footer.code">Source code</a>
+    </div>
+  </footer>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
