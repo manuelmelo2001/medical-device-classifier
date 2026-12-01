@@ -12,6 +12,10 @@ Una app web estática que guía paso a paso hasta la clase de riesgo (I, IIa, II
 - `app.js` — the wizard, the bilingual interface (EN/ES) and the engine. Following Art. 6(d), when several rules apply, the highest class prevails; all applicable rules are shown.
 - `index.html`, `styles.css` — no build step, no server, no tracking. Answers never leave the browser.
 
+## Tests
+
+`tests/cases.js` holds 121 real devices (wheelchair, Foley catheter, coronary stent, infusion pump, X-ray unit…) with the class expected from the MEDDEV 2.4/1 examples. Open `tests/run.html` from a local server or from the live site ([run the tests](https://manuelmelo2001.github.io/medical-device-classifier/tests/run.html)): it walks the real wizard for every device and compares the result.
+
 ## Disclaimer
 
 The result is indicative and does not replace INVIMA's evaluation or the manufacturer's classification justification. In vitro diagnostic reagents are out of scope (Decree 3770 of 2004).

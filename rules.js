@@ -178,8 +178,8 @@ const QUESTIONS = [
       es: "¿Aplica alguna de estas situaciones al dispositivo? Marca todas las que correspondan.",
     },
     help: {
-      en: "Central circulatory system: pulmonary arteries, ascending aorta, coronary arteries, common, external and internal carotid arteries, cerebral arteries, brachiocephalic trunk, cardiac veins, pulmonary veins, superior and inferior vena cava. Central nervous system: brain, spinal cord and meninges.",
-      es: "Sistema circulatorio central: arterias pulmonares, aorta ascendente, arterias coronarias, arterias carótidas común, externa e interna, arterias cerebrales, tronco braquiocefálico, venas cordis, venas pulmonares, vena cava superior e inferior. Sistema nervioso central: encéfalo, médula espinal y meninges.",
+      en: "Central circulatory system: pulmonary arteries, ascending aorta, coronary arteries, common, external and internal carotid arteries, cerebral arteries, brachiocephalic trunk, cardiac veins, pulmonary veins, superior and inferior vena cava. Central nervous system: brain, spinal cord and meninges. “Administer medicines” means the device releases or doses the medicine (e.g. a drug-releasing coating); a catheter that merely channels a medicine does not count.",
+      es: "Sistema circulatorio central: arterias pulmonares, aorta ascendente, arterias coronarias, arterias carótidas común, externa e interna, arterias cerebrales, tronco braquiocefálico, venas cordis, venas pulmonares, vena cava superior e inferior. Sistema nervioso central: encéfalo, médula espinal y meninges. “Administrar medicamentos” se refiere a dispositivos que liberan o dosifican el medicamento (p. ej. un recubrimiento que lo libera); un catéter que solo conduce el medicamento no cuenta.",
     },
     options: [
       {
@@ -244,6 +244,10 @@ const QUESTIONS = [
     text: {
       en: "What is the non-invasive device intended for? Select all that apply.",
       es: "¿Para qué está destinado el dispositivo no invasivo? Marca todas las que correspondan.",
+    },
+    help: {
+      en: "The first option covers devices whose contents will eventually go into the body (e.g. IV sets, syringes without needle, blood or organ storage). Containers that only collect body fluids for disposal, such as urine bags or ostomy pouches, do not count here: choose “None of these” (Rule 1).",
+      es: "La primera opción cubre dispositivos cuyo contenido terminará entrando al cuerpo (p. ej. equipos de venoclisis, jeringas sin aguja, almacenamiento de sangre u órganos). Los recipientes que solo recogen fluidos para desecharlos, como bolsas de orina o de ostomía, no cuentan aquí: elige “Ninguna de estas” (Regla 1).",
     },
     options: [
       {

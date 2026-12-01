@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pruebas del clasificador</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; color: #0f1b2d; background: #fff; }
+    h1 { font-size: 1.3rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e3e8ef; vertical-align: top; }
+    .ok { color: #2f8f5b; font-weight: 600; }
+    .fail { color: #b3372f; font-weight: 600; }
+    #summary { font-size: 1.1rem; font-weight: 600; }
+    iframe { width: 420px; height: 300px; border: 1px solid #e3e8ef; position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas del clasificador — recorre el asistente real</h1>
+  <p id="summary">Ejecutando…</p>
+  <table>
+    <thead><tr><th>#</th><th>Dispositivo</th><th>Esperada</th><th>Obtenida</th><th>Regla</th><th>Preguntas</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <iframe id="app" src="../index.html"></iframe>
+  <script src="cases.js"></script>
+  <script>
+    /* Recorre el asistente: identifica cada pregunta por su texto en inglés,
+       responde con el caso (o con el valor por defecto) y lee el resultado. */
+    const frame = document.getElementById("app");
+    const DEFAULT_SINGLE_YESNO = "no";
+
+    function runCase(win, spec) {
+      const d = win.document;
+      const { QUESTIONS } = win.Classifier;
+      const asked = [];
+      const used = new Set();
+      d.getElementById("restartBtn").click();
+      for (let step = 0; step < 40; step++) {
+        if (!d.getElementById("result").hidden) break;
+        const text = d.getElementById("qText").textContent;
+        const q = QUESTIONS.find((x) => x.text.en === text);
+        if (!q) throw new Error("Pregunta desconocida: " + text);
+        asked.push(q.id);
+        let v = spec[q.id];
+        if (v !== undefined) used.add(q.id);
+        if (v === undefined) {
+          const ids = q.options.map((o) => o.id);
+          if (q.type === "multi") v = ["none"];
+          else if (ids.includes(DEFAULT_SINGLE_YESNO) && ids.length === 2) v = DEFAULT_SINGLE_YESNO;
+          else throw new Error(`Falta respuesta para "${q.id}"`);
+        }
+        const vals = Array.isArray(v) ? v : [v];
+        vals.forEach((val) => {
+          const inp = d.querySelector(`#qOptions input[value="${val}"]`);
+          if (!inp) throw new Error(`Opción "${val}" no visible en "${q.id}"`);
+          if (!inp.checked) inp.click();
+        });
+        d.getElementById("nextBtn").click();
+      }
+      const unused = Object.keys(spec).filter((k) => !used.has(k));
+      if (unused.length) throw new Error("Respuestas no preguntadas: " + unused.join(", "));
+      const cls = d.querySelector(".result-head").className.match(/cls-(\w+)/)[1];
+      const rule = d.querySelector(".decisive-rule").firstChild.textContent.trim();
+      return { cls, rule, asked: asked.length };
+    }
+
+    frame.addEventListener("load", () => {
+      const win = frame.contentWindow;
+      win.document.getElementById("langToggle"); // la app arranca en inglés por defecto
+      if (win.document.documentElement.lang !== "en") win.document.getElementById("langToggle").click();
+      win.document.getElementById("startBtn").click();
+      let ok = 0;
+      const rows = CASES.map(([name, expected, spec], i) => {
+        let res, err;
+        try { res = runCase(win, spec); } catch (e) { err = e.message; }
+        const pass = res && res.cls === expected;
+        if (pass) ok++;
+        return `<tr><td>${i + 1}</td><td>${name}</td><td>${expected}</td>
+          <td>${res ? res.cls : "—"}</td><td>${res ? res.rule : err}</td><td>${res ? res.asked : ""}</td>
+          <td class="${pass ? "ok" : "fail"}">${pass ? "OK" : "FALLA"}</td></tr>`;
+      });
+      document.getElementById("rows").innerHTML = rows.join("");
+      document.getElementById("summary").textContent = `${ok} de ${CASES.length} casos correctos`;
+      document.getElementById("summary").className = ok === CASES.length ? "ok" : "fail";
+      window.TEST_RESULT = { ok, total: CASES.length };
+    });
+  </script>
+</body>
+</html>
