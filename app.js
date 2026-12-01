@@ -363,9 +363,10 @@ $("langToggle").addEventListener("click", () => {
 
 /* Tema claro / oscuro (oscuro por defecto; misma clave que el portafolio) */
 $("themeToggle").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-  document.documentElement.dataset.theme = next;
-  document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#F6F8FB" : "#0B1220";
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  if (next === "dark") document.documentElement.dataset.theme = "dark";
+  else delete document.documentElement.dataset.theme;
+  document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#F7F7F4" : "#141413";
   try { localStorage.setItem("themeChoice", next); } catch (_) {}
 });
 
