@@ -361,6 +361,14 @@ $("langToggle").addEventListener("click", () => {
   setLang(next);
 });
 
+/* Tema claro / oscuro (oscuro por defecto; misma clave que el portafolio) */
+$("themeToggle").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#F6F8FB" : "#0B1220";
+  try { localStorage.setItem("themeChoice", next); } catch (_) {}
+});
+
 /* Mismo almacenamiento que el portafolio (mismo dominio): el idioma elegido allí se conserva */
 let saved = "en";
 try { saved = localStorage.getItem("langChoice") || "en"; } catch (_) {}
